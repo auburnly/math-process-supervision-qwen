@@ -39,6 +39,20 @@ Headline comparisons:
 - `reasoning_answer v1` vs `answer_only v1`: **+42.16** accuracy points
 - `formatted_reasoning v1` vs `reasoning_answer v1`: **+0.38** accuracy points
 
+## Figures
+
+### Accuracy Comparison
+
+![GSM8K accuracy comparison](reports/figures/gsm8k_accuracy_comparison.png)
+
+### Output Behavior
+
+![GSM8K output behavior](reports/figures/gsm8k_format_behavior.png)
+
+### Training Curves
+
+![Formal training loss comparison](reports/figures/formal_training_loss_comparison.png)
+
 ## What This Repo Shows
 
 - Process supervision changes more than output style. In this controlled setup,
@@ -80,10 +94,13 @@ math_process_supervision_qwen/
   data/
     sft/
   reports/
+    data/
+    figures/
   src/
     data/   # preprocessing, SFT building, token-length inspection
     eval/   # GSM8K evaluation scripts and answer extraction
     train/  # LoRA training scripts
+    visualize/  # plotting scripts for public-facing figures
 ```
 
 Generated checkpoints, adapters, and evaluation JSON files are written to
@@ -112,6 +129,11 @@ Generated checkpoints, adapters, and evaluation JSON files are written to
 - `src/eval/eval_gsm8k_reasoning_v1.py`
 - `src/eval/eval_gsm8k_answer_only_v1.py`
 - `src/eval/eval_gsm8k_formatted_reasoning_v1.py`
+
+### Visualization
+
+- `src/visualize/plot_gsm8k_results.py`
+- `src/visualize/plot_training_curves.py`
 
 ## Reproduce the Pipeline
 
@@ -148,6 +170,19 @@ Examples:
 python src/eval/eval_gsm8k_reasoning_v1.py
 python src/eval/eval_gsm8k_answer_only_v1.py
 python src/eval/eval_gsm8k_formatted_reasoning_v1.py
+```
+
+### 5. Generate public-facing figures
+
+```bash
+python src/visualize/plot_gsm8k_results.py
+```
+
+If `trainer_state.json` files have been synced back from remote outputs, you can
+also generate training curves:
+
+```bash
+python src/visualize/plot_training_curves.py path/to/trainer_state.json --title "Training Curve" --output-name training_curve.png
 ```
 
 ## Current Status
