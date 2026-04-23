@@ -1,0 +1,33 @@
+{
+  "task": "GSM8K",
+  "base_model": "Qwen/Qwen2.5-Math-7B-Instruct",
+  "finetuning_method": "LoRA",
+  "experiments": [
+    {
+      "name": "answer_only v1",
+      "short_name": "answer_only",
+      "accuracy": 0.379833206974981,
+      "structure_metric_name": "Reasoning rate",
+      "structure_rate": 0.0,
+      "final_answer_tag_rate": 1.0
+    },
+    {
+      "name": "reasoning_answer v1",
+      "short_name": "reasoning_answer",
+      "accuracy": 0.8013646702047005,
+      "structure_metric_name": "Reasoning rate",
+      "structure_rate": 1.0,
+      "final_answer_tag_rate": 0.9658832448824868,
+      "fully_formatted_rate": 0.9658832448824868
+    },
+    {
+      "name": "formatted_reasoning v1",
+      "short_name": "formatted_reasoning",
+      "accuracy": 0.8051554207733131,
+      "structure_metric_name": "Step tag rate",
+      "structure_rate": 1.0,
+      "final_answer_tag_rate": 0.959059893858984,
+      "fully_formatted_rate": 0.959059893858984
+    }
+  ]
+}
